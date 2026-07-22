@@ -1,0 +1,58 @@
+---
+title: Spin Coater
+description: Programmable spin coater for uniform photoresist deposition on silicon wafers prior to optical lithography.
+sidebar:
+  label: Spin Coater
+---
+
+
+**Photoresist deposition** — the spin coater deposits a thin, uniform layer of photoresist on wafers by spinning them at controlled speed, allowing centrifugal force to spread and thin the liquid resist to a precise thickness.
+
+{% aside type="note" %}
+Spin recipes and resist specifications are on the [technical page](/tools/spin-coater/technical/) (UCSB login required).
+{% /aside %}
+
+## Specifications
+
+| | |
+|---|---|
+| Max spin speed | 6000 RPM |
+| Speed control | Programmable multi-step recipe |
+| Chuck size | 3" and 4" vacuum chucks available |
+| Resist types | AZ1512 (positive tone), others on request |
+| Typical thickness | 1.2 µm @ 4000 RPM (AZ1512) |
+
+## What it does
+
+Spin coating is the first step in every photolithography cycle:
+
+1. **Dehydration bake** — wafer heated to 120 °C to remove surface moisture (critical for adhesion)
+2. **HMDS priming** — optional adhesion promoter applied
+3. **Resist dispense** — ~1 mL of resist dispensed at center of wafer
+4. **Spread** — low-speed spin (500 RPM) distributes resist across wafer
+5. **Thin** — high-speed spin (3000–5000 RPM) thins resist to target thickness
+6. **Soft bake** — 90–100 °C, 60–90 s to drive off solvent and prepare for exposure
+
+Resist thickness depends on spin speed (higher speed → thinner film) and resist viscosity.
+
+## Training prerequisites
+
+- Cleanroom orientation
+- Lithography wet area training
+- Spin coater training with lab manager
+
+## Common issues
+
+| Symptom | Likely cause |
+|---|---|
+| Edge bead too thick | Normal artifact — manual removal with acetone swab at edge |
+| Non-uniform coverage | Wafer surface not clean or dehydrated; check bake step |
+| Bubbles in resist | Over-dispensing or resist too cold; warm resist to room temp |
+
+## Who to ask
+
+**Prashant Srinivasan** — [prashant@ucsb.edu](mailto:prashant@ucsb.edu)
+
+---
+
+*→ [Technical SOP & spin recipes](/tools/spin-coater/technical/) · UCSB login required*

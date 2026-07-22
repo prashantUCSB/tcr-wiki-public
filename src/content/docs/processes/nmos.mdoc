@@ -1,0 +1,50 @@
+---
+title: nMOS Fabrication (ECE 120A)
+description: Complete MOSFET process flow used in ECE 120A — from wafer clean to electrical characterization.
+sidebar:
+  label: nMOS Fabrication (ECE 120A)
+---
+
+
+**End-to-end nMOS MOSFET fabrication** — students in ECE 120A fabricate working n-channel MOSFETs on p-type silicon wafers over 5–6 lab sessions using the tools and sub-processes documented in this wiki.
+
+{% aside type="note" %}
+Detailed recipes (temperatures, times, gas flows) for each step are in the gated technical pages linked at each tool. Access requires a UCSB login.
+{% /aside %}
+
+## Process overview
+
+| Step | Tool | Sub-process |
+|---|---|---|
+| 1. Wafer clean | RCA Bench | RCA-1, RCA-2, HF dip |
+| 2. Field oxide growth | MRL 906 | Wet oxidation, ~500 nm |
+| 3. Active area lithography | Spin Coater + MJB3 | Photo, develop |
+| 4. Field oxide etch | RCA Bench (BOE) | Pattern active area |
+| 5. Resist strip | Plasma Asher | O₂ plasma |
+| 6. Gate oxidation | MRL 906 | Dry oxidation, ~40 nm |
+| 7. Source/drain doping | Diffusion Furnace | POCl₃ predeposition + drive-in |
+| 8. Contact hole lithography | Spin Coater + MJB3 | Photo, develop |
+| 9. Contact etch (BOE) | RCA Bench | Etch through gate oxide to Si |
+| 10. Metal deposition | E-beam Evaporator | Al, 500 nm |
+| 11. Metal lithography | Spin Coater + MJB3 | Photo, develop |
+| 12. Metal etch | RCA Bench (Al etch) | Pattern contacts |
+| 13. Contact anneal | Strip Annealer | 450 °C, forming gas, 20 min |
+| 14. Electrical test | Probe Station + HP4145 | IV curves, V_T extraction |
+
+## Wafer flow
+
+Each student or pair works with a single 3" p-type silicon wafer. Wafer IDs are tracked through the [reservation system](https://tcr-reservation.vercel.app) and each step requires lab manager sign-off before proceeding.
+
+## Expected results
+
+A working device should show:
+- Threshold voltage V_T ≈ 0.8–1.2 V
+- Clear pinch-off in I_D–V_DS output curves
+- Gate leakage I_G &lt; 1 nA at V_GS = 3 V
+
+## Related resources
+
+- [Photolithography process guide](/processes/lithography/)
+- [Thermal oxidation guide](/processes/oxidation/)
+- [Wet etch guide](/processes/wet-etch/)
+- [HP4145 measurement guide](/showcase/hp4145/)

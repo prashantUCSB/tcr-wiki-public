@@ -1,0 +1,54 @@
+---
+title: E-beam Evaporator
+description: Electron beam physical vapor deposition (EBPVD) system for aluminum and other metal thin film deposition.
+sidebar:
+  label: E-beam Evaporator
+---
+
+
+**Metal thin film deposition** — the e-beam evaporator deposits metal films (primarily aluminum) on wafers by heating a source material with a focused electron beam in high vacuum, causing it to evaporate and condense on the substrate.
+
+{% aside type="caution" %}
+High-voltage system (10 kV electron beam) and high-vacuum operation. Do not operate without specific training.
+{% /aside %}
+
+{% aside type="note" %}
+Full SOP, deposition recipes, and film thickness calibration data are on the [technical page](/tools/ebeam/technical/) (UCSB login required).
+{% /aside %}
+
+## Specifications
+
+| | |
+|---|---|
+| Deposition method | Electron beam PVD |
+| Base pressure | <5 × 10⁻⁶ Torr |
+| Beam energy | 10 kV |
+| Materials (in TCR) | Aluminum (primary), Ti, Au (limited) |
+| Deposition rate | ~1–5 Å/s (Al); rate-controlled via quartz crystal monitor |
+| Typical film thickness | 500–1000 nm Al for contacts |
+| Wafer size | Up to 4" (fixtures for 3") |
+| Planetary substrate holder | Yes — rotates for uniformity |
+
+## What it does
+
+In the MOSFET process flow, e-beam evaporation deposits the aluminum metallization layer:
+
+1. Wafer is cleaned and loaded into the vacuum chamber
+2. Chamber is pumped to high vacuum (&lt;5 × 10⁻⁶ Torr)
+3. Electron beam heats the Al source; atoms evaporate and coat the wafer
+4. Quartz crystal monitor tracks film thickness in real time
+5. After deposition, wafer undergoes contact lithography (MJB3) and wet etch (Al etch)
+
+## Training prerequisites
+
+- Cleanroom orientation
+- Vacuum systems safety training
+- E-beam evaporator training with lab manager (includes high-voltage safety)
+
+## Who to ask
+
+**Prashant Srinivasan** — [prashant@ucsb.edu](mailto:prashant@ucsb.edu)
+
+---
+
+*→ [Technical SOP & recipes](/tools/ebeam/technical/) · UCSB login required*

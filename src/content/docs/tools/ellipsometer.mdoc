@@ -1,0 +1,47 @@
+---
+title: Ellipsometer
+description: Optical ellipsometer for high-accuracy thin film thickness and optical constant (n, k) measurement on wafers.
+sidebar:
+  label: Ellipsometer
+---
+
+
+**High-accuracy optical characterization** — the ellipsometer measures the change in polarization state of light reflected from a thin film surface, yielding precise film thickness and optical constants (refractive index n, extinction coefficient k) without contact.
+
+{% aside type="note" %}
+Model parameters, optical constant libraries, and SOP are on the [technical page](/tools/ellipsometer/technical/) (UCSB login required).
+{% /aside %}
+
+## Specifications
+
+| | |
+|---|---|
+| Type | Single-wavelength or spectroscopic ellipsometer |
+| Measurement outputs | Thickness (d), refractive index (n), extinction coeff. (k) |
+| Accuracy | ±0.1 nm typical for thermal SiO₂ on Si |
+| Films supported | SiO₂, Si₃N₄, a-Si, metals (with appropriate model) |
+| Angle of incidence | Fixed or variable (VASE model) |
+
+## What it does
+
+Ellipsometry is complementary to the Filmetrics F20 — it provides higher accuracy on thin films (&lt;100 nm), especially gate oxides, and can extract both thickness and optical constants simultaneously:
+
+- **Gate oxide verification** — ±0.1 nm accuracy on thin SiO₂ (&lt;30 nm) where Filmetrics is less reliable
+- **Optical constant extraction** — determine n and k for new materials or resist calibration
+- **Process monitoring** — track oxide growth rate vs. time for Deal-Grove model validation
+
+Results require model fitting (Cauchy, Sellmeier, or oscillator models) — software training is essential for reliable results.
+
+## Training prerequisites
+
+- Cleanroom orientation
+- Filmetrics F20 familiarity (optical concepts overlap)
+- Ellipsometer training with lab manager (model setup and fitting required)
+
+## Who to ask
+
+**Prashant Srinivasan** — [prashant@ucsb.edu](mailto:prashant@ucsb.edu)
+
+---
+
+*→ [Technical SOP & model parameters](/tools/ellipsometer/technical/) · UCSB login required*

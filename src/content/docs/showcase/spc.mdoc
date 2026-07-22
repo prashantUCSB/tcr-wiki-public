@@ -1,0 +1,34 @@
+---
+title: SPC & Process Data
+description: Statistical process control charts and historical process data from TCR fabrication runs.
+sidebar:
+  label: SPC & Process Data
+---
+
+
+**Process monitoring and continuous improvement** — statistical process control (SPC) charts track key process metrics across fabrication runs, helping identify drift, outliers, and improvement opportunities in the ECE 120A/120B nMOS flow.
+
+{% aside type="note" %}
+This page is a placeholder. Live SPC charts and downloadable data will be added as the dataset grows. If you have data from a recent run, contact Prashant.
+{% /aside %}
+
+## Tracked metrics
+
+| Parameter | Tool | Target | Typical σ |
+|---|---|---|---|
+| Gate oxide thickness | Filmetrics F20 / Ellipsometer | 40 nm | ±3 nm |
+| Threshold voltage V_T | HP4145 + Probe Station | 0.8–1.2 V | ±0.2 V |
+| Al film thickness | Profilometer | 500 nm | ±30 nm |
+| BOE etch rate | Profilometer + time | 80 nm/min | ±10 nm/min |
+
+## How data is collected
+
+1. After each key process step (oxidation, metal deposition), thickness is measured on monitor wafers
+2. After electrical characterization, V_T and µ are logged per-device, per-wafer
+3. Data is aggregated per course run (quarter/semester)
+
+## Who to contact
+
+To contribute data from a recent run or request historical data:
+
+**Prashant Srinivasan** — [prashant@ucsb.edu](mailto:prashant@ucsb.edu)

@@ -1,0 +1,51 @@
+---
+title: Photolithography
+description: Sub-process guide for photoresist spin coating, UV exposure on the MJB3, and development in the TCR.
+sidebar:
+  label: Photolithography
+---
+
+
+**Pattern transfer via light** — photolithography repeats at every masking level in the nMOS flow. A light-sensitive polymer (photoresist) is spun onto the wafer, selectively exposed through a photomask, and developed to reveal the pattern in resist. The underlying film is then etched through the resist opening.
+
+{% aside type="note" %}
+Exposure dose tables, development times, and overlay alignment targets are in the gated [MJB3 technical page](/tools/mjb3/technical/) and [spin coater technical page](/tools/spin-coater/technical/).
+{% /aside %}
+
+## Sub-process steps
+
+### 1. Dehydration bake
+- 120 °C, 5 min on hot plate
+- Drives off surface moisture; critical for adhesion
+
+### 2. Resist spin (Spin Coater)
+- AZ1512 positive-tone resist
+- 4000 RPM, 30 s → ~1.2 µm thickness
+- Soft bake: 90 °C, 60 s
+
+### 3. Exposure (MJB3 Mask Aligner)
+- UV exposure at 365 nm (i-line)
+- Dose: ~50–70 mJ/cm² (tool-specific; verify with dose matrix)
+- Contact or proximity mode
+
+### 4. Development
+- AZ 300 MIF developer (TMAH-based, positive tone)
+- 45–60 s, room temperature
+- DI water rinse; N₂ blow dry
+
+### 5. Inspection (Optical Microscope)
+- Verify pattern is fully developed; no resist in exposed areas
+- Check for scumming (residual resist) or bridging
+- If defective: strip and re-coat
+
+### 6. Hard bake (if required before wet etch)
+- 110 °C, 60 s — hardens resist against BOE
+
+## Common issues
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Pattern not developing | Underexposure | Increase dose by 10% |
+| Pattern fully washed away | Overexposure | Decrease dose; check mask contact |
+| Resist lifting in BOE | Inadequate hard bake or adhesion | Extend hard bake; add HMDS priming step |
+| Alignment error | Stage drift on MJB3 | Re-align; verify mask chuck is clamped |

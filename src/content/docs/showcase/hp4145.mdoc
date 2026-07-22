@@ -1,0 +1,139 @@
+---
+title: HP4145 Semiconductor Parameter Analyzer
+description: Hewlett-Packard 4145B parameter analyzer used at the UCSB TCR for on-wafer IV characterization of student-fabricated MOSFETs.
+sidebar:
+  label: HP4145 Parameter Analyzer
+---
+
+
+**On-wafer semiconductor device characterization** — the HP4145B Semiconductor Parameter Analyzer is the TCR's primary instrument for measuring transistor IV characteristics. Connected to the probe station, it sweeps voltage and current to extract device parameters from student-fabricated nMOS transistors.
+
+{% badge text="Calibrated" variant="calibrated" /%}
+
+{% aside type="note" %}
+GPIB interface and LabVIEW automation scripts for automated parameter extraction are documented on the [technical page](/showcase/hp4145/technical/) (UCSB login required). This page covers the public-facing measurement workflow and what the results mean.
+{% /aside %}
+
+## Instrument overview
+
+| | |
+|---|---|
+| Manufacturer | Hewlett-Packard (Agilent / Keysight legacy) |
+| Model | 4145B Semiconductor Parameter Analyzer |
+| SMU channels | 4 independent source/measure units (SMUs) |
+| Voltage range | ±100 V per SMU |
+| Current range | 100 fA – 100 mA (per SMU) |
+| Current resolution | 10 fA (femtoampere — detects gate leakage) |
+| Interface | HP-IB (GPIB IEEE-488); front-panel display |
+| Output | Built-in plotter; data export via GPIB to PC |
+
+## What gets measured
+
+The HP4145 is used in ECE 120A for three key measurements on each student's wafer:
+
+### 1. Transfer curve — I_D vs V_GS
+
+The gate voltage V_GS is swept from 0 → 5 V while V_DS is held at a fixed value (typically 0.1 V for linear regime, or 3 V for saturation). Drain current I_D is measured.
+
+**What it tells you:**
+
+- **Threshold voltage V_T** — extrapolated from the linear portion of √I_D vs V_GS in saturation
+- **Subthreshold slope** — how sharply the device turns off below V_T (ideal ≈ 60 mV/decade at room temperature)
+- **On/off ratio** — ratio of I_D at V_GS = 5 V to I_D at V_GS = 0 V
+
+**Expected results (ECE 120A nMOS):**
+
+| Parameter | Target | Acceptable range |
+|---|---|---|
+| V_T | 0.9 V | 0.6 – 1.5 V |
+| Subthreshold slope | 80–120 mV/dec | &lt;200 mV/dec |
+| I_on / I_off | > 10⁴ | > 10³ |
+
+### 2. Output curves — I_D vs V_DS
+
+V_DS is swept from 0 → 5 V for several values of V_GS (e.g., 1, 2, 3, 4, 5 V). Drain current I_D is measured at each combination.
+
+**What it tells you:**
+
+- **Linear region** (low V_DS): confirms channel is conducting; slope = channel conductance
+- **Saturation region** (high V_DS): I_D levels off; confirms pinch-off and long-channel behavior
+- **Channel length modulation** (λ): slight slope in saturation region due to drain-induced barrier lowering
+
+A family of well-spaced, parallel saturation curves with clear linear-to-saturation transition indicates a well-fabricated device.
+
+### 3. Gate leakage — I_G vs V_GS
+
+V_GS is swept while measuring gate current I_G with V_DS = 0 V.
+
+**What it tells you:**
+
+- Gate oxide integrity — leakage through the gate dielectric
+- A good gate oxide shows I_G &lt; 1 nA across the full V_GS sweep
+- High gate leakage (&gt;10 nA) indicates oxide thinning, pinholes, or contamination
+
+## Measurement workflow
+
+1. **Mount wafer** on probe station chuck; secure with vacuum
+2. **Navigate** to a transistor using the optical microscope (10× objective)
+3. **Land probes** — four tungsten needles on gate (G), drain (D), source (S), body (B=substrate) pads
+4. **Connect to HP4145** — SMU1 → G, SMU2 → D, SMU3 → S, ground → B
+5. **Enter sweep parameters** on HP4145 front panel (or via GPIB automation)
+6. **Run transfer curve** — V_GS sweep, V_DS fixed
+7. **Run output curves** — V_DS sweep, V_GS stepped (5 curves)
+8. **Run gate leakage** — V_GS sweep, measure I_G
+9. **Save data** — print to plotter or export via GPIB
+10. **Extract V_T** from √I_D vs V_GS linear extrapolation
+
+## Interpreting your results
+
+### My V_T is too high (> 1.5 V)
+
+Possible causes:
+- Gate oxide too thick (check Filmetrics measurement)
+- Fixed oxide charge (Q_ox) from contamination
+- Incomplete source/drain doping (too-low diffusion temperature or time)
+
+### My V_T is too low (< 0.5 V) or negative
+
+Possible causes:
+- Gate oxide too thin — check Filmetrics; if thin, device may still work
+- High interface state density shifting threshold negative
+- Body charging during handling — use ESD precautions
+
+### No drain current (I_D flat at zero)
+
+Possible causes:
+- Open contact — probe not landed properly; re-land
+- Al contact not making ohmic contact to Si — poor sinter, check anneal step
+- Source/drain not doped (missing diffusion step)
+
+### Very high gate leakage (I_G > 10 nA)
+
+Possible causes:
+- Gate oxide pinhole from particulate contamination during oxidation
+- Gate oxide thin enough to allow direct tunneling
+- Probe damage to gate pad during landing
+
+## Historical results
+
+The table below shows aggregate results from recent ECE 120A runs. Individual quartile data is updated each run.
+
+| Quarter | n wafers | Median V_T | σ V_T | Yield (working device) |
+|---|---|---|---|---|
+| Winter 2024 | 28 | 0.95 V | 0.18 V | 79% |
+| Spring 2024 | 31 | 1.02 V | 0.21 V | 74% |
+| Winter 2025 | 30 | 0.91 V | 0.16 V | 83% |
+
+Yield is defined as at least one transistor per wafer with V_T in range and I_on/I_off &gt; 10³.
+
+## Who to ask
+
+For questions about your measurements, data interpretation, or instrument issues:
+
+**Prashant Srinivasan** — [prashant@ucsb.edu](mailto:prashant@ucsb.edu)
+
+---
+
+*→ [GPIB automation, LabVIEW scripts, and calibration data](/showcase/hp4145/technical/) · UCSB login required*
+
+*→ [SPC charts and historical process data](/showcase/spc/)*

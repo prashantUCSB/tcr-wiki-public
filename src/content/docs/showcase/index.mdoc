@@ -1,0 +1,34 @@
+---
+title: Metrology & Showcase
+description: Electrical characterization, SPC data, and student device results from the UCSB Teaching Cleanroom.
+sidebar:
+  label: Overview
+---
+
+
+This section documents the TCR's electrical metrology instruments and serves as a living showcase of process data, device results, and statistical process control (SPC) charts generated from course fabrication runs.
+
+## Instruments
+
+{% cardgrid %}
+  {% card title="HP4145 Parameter Analyzer" icon="seti:config" %}
+    The primary instrument for on-wafer IV characterization. Measures nMOS threshold voltage, mobility, and output characteristics from student-fabricated devices.
+
+    [→ HP4145 page](/showcase/hp4145/)
+  {% /card %}
+  {% card title="SPC & Process Data" icon="open-book" %}
+    Run-to-run oxide thickness, transistor threshold voltages, and process capability charts from ECE 120A and 120B.
+
+    [→ SPC overview](/showcase/spc/)
+  {% /card %}
+{% /cardgrid %}
+
+## What gets measured
+
+After completing the nMOS fabrication flow, each student brings their wafer to the probe station for electrical characterization:
+
+- **Transfer curve (I_D vs V_GS)** — extracts threshold voltage V_T and subthreshold slope
+- **Output curve (I_D vs V_DS)** — confirms saturation and linear operation
+- **Gate leakage** — checks oxide integrity (I_G vs V_GS)
+
+Results are logged and added to the course dataset. Over multiple runs, this builds a process control database that informs future process improvements.

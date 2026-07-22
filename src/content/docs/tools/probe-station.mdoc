@@ -1,0 +1,50 @@
+---
+title: Probe Station
+description: Manual wafer probe station for on-wafer electrical characterization of transistors, diodes, and thin film devices.
+sidebar:
+  label: Probe Station
+---
+
+
+**On-wafer electrical testing** — the probe station allows direct electrical contact to device terminals on an unpackaged wafer using fine tungsten needles (probes), enabling IV characterization, threshold voltage measurement, and device verification without dicing or packaging.
+
+{% aside type="note" %}
+Connected to the HP4145 Semiconductor Parameter Analyzer. See the [HP4145 showcase page](/showcase/hp4145/) for measurement workflows, parameter setup, and example results.
+{% /aside %}
+
+## Specifications
+
+| | |
+|---|---|
+| Type | Manual, semi-automated probe station |
+| Chuck size | Up to 4" |
+| Probes | 4 tungsten needle probes (XYZ adjustable) |
+| Microscope | Integrated optical microscope for probe placement |
+| Instruments | HP4145 Semiconductor Parameter Analyzer |
+| Shielding | Metal enclosure for low-noise measurements |
+
+## What it does
+
+After fabrication and (optionally) dicing, wafers go to the probe station for device characterization:
+
+1. **Mount wafer** — place wafer on vacuum chuck; secure gently
+2. **Navigate to device** — use optical microscope to locate a transistor or test structure
+3. **Land probes** — bring tungsten needles into contact with gate, drain, source, and body pads
+4. **Run measurements** — HP4145 sweeps voltage and measures current; saves IV curves
+5. **Extract parameters** — threshold voltage V_T, mobility µ, channel length modulation λ
+
+In ECE 120A, students measure their own fabricated nMOS transistors and compare to simulation.
+
+## Training prerequisites
+
+- Cleanroom orientation
+- HP4145 training
+- Probe station training with lab manager (probe landing technique is delicate)
+
+## Who to ask
+
+**Prashant Srinivasan** — [prashant@ucsb.edu](mailto:prashant@ucsb.edu)
+
+---
+
+*→ [Technical SOP & measurement setup](/tools/probe-station/technical/) · UCSB login required*

@@ -1,0 +1,5 @@
+---
+import { Aside } from '@astrojs/starlight/components'
+const { type = 'note' } = Astro.props
+---
+<Aside type={type}><slot /></Aside>

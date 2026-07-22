@@ -1,0 +1,47 @@
+---
+title: Strip Annealer
+description: Rapid thermal annealer for metal contact sintering and ohmic contact formation on semiconductor devices.
+sidebar:
+  label: Strip Annealer
+---
+
+
+**Contact sintering and forming-gas anneal** — the strip annealer applies short, controlled thermal cycles to form ohmic contacts between metal films (typically Al) and silicon, and to anneal oxide/interface states.
+
+{% aside type="note" %}
+Full SOP and anneal recipes are on the [technical page](/tools/strip-annealer/technical/) (UCSB login required).
+{% /aside %}
+
+## Specifications
+
+| | |
+|---|---|
+| Type | Strip/belt annealer (resistance heated) |
+| Max temperature | ~550 °C |
+| Atmosphere | Forming gas (N₂/H₂ 95/5%), N₂ |
+| Wafer size | Up to 3" |
+| Ramp rate | Controlled via belt speed |
+
+## What it does
+
+After aluminum metallization (e-beam evaporation), wafers undergo a forming-gas anneal to:
+
+- **Sinter Al–Si contacts** — creates ohmic (non-rectifying) contact to source, drain, and gate areas
+- **Passivate interface states** — hydrogen from forming gas reduces Si/SiO₂ interface trap density, improving MOSFET threshold voltage stability
+- **Reduce contact resistance** — critical for good IV characteristics on the final device
+
+Typical recipe: 450 °C, 20 min, forming gas.
+
+## Training prerequisites
+
+- Cleanroom orientation
+- Metallization training (e-beam evaporator)
+- Strip annealer training with lab manager
+
+## Who to ask
+
+**Prashant Srinivasan** — [prashant@ucsb.edu](mailto:prashant@ucsb.edu)
+
+---
+
+*→ [Technical SOP & recipes](/tools/strip-annealer/technical/) · UCSB login required*

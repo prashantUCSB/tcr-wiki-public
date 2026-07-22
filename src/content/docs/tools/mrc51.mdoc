@@ -1,0 +1,62 @@
+---
+title: MRC-51 Dry Etch (RIE)
+description: MRC-51 reactive ion etcher for anisotropic plasma etching of silicon dioxide, silicon nitride, and silicon.
+sidebar:
+  label: MRC-51 Dry Etch (RIE)
+---
+
+
+**Plasma dry etching** — the MRC-51 is a reactive ion etcher (RIE) that uses plasma-generated reactive species and ion bombardment to anisotropically etch dielectric and semiconductor films, producing vertical sidewalls that wet etching cannot achieve.
+
+{% aside type="caution" %}
+Process gases include CF₄ and O₂. These form HF in plasma — never vent the chamber without proper pump-down. Only trained users may operate.
+{% /aside %}
+
+{% aside type="note" %}
+Full SOP, gas recipes, and etch rate tables are on the [technical page](/tools/mrc51/technical/) (UCSB login required).
+{% /aside %}
+
+## Specifications
+
+| | |
+|---|---|
+| Type | Parallel-plate reactive ion etcher (RIE) |
+| RF power | 13.56 MHz; up to 300 W |
+| Process gases | CF₄, O₂, Ar (CHF₃ on request) |
+| Base pressure | ~5 × 10⁻⁶ Torr |
+| Process pressure | 10–100 mTorr |
+| Materials etched | SiO₂, Si₃N₄, poly-Si, Si |
+| Wafer size | Up to 3" |
+| Etch type | Anisotropic (vertical sidewalls) |
+
+## What it does
+
+RIE combines chemical etching (reactive radicals from CF₄/O₂ plasma) with physical ion bombardment to etch directionally:
+
+- **Oxide etch** — CF₄/O₂ plasma etches SiO₂ for contact hole opening; anisotropic so mask dimensions transfer accurately
+- **Silicon etch** — used for trench etching or STI (if applicable)
+- **Resist strip assist** — O₂ plasma can strip photoresist after etch (also done at plasma asher)
+
+Etch is monitored by time; endpoint detection can be done optically if equipped.
+
+## Training prerequisites
+
+- Cleanroom orientation
+- Vacuum systems and plasma safety training
+- MRC-51 training with lab manager
+
+## Common issues
+
+| Symptom | Likely cause |
+|---|---|
+| Low etch rate | Gas flow clogged; check MFCs |
+| Rough etch surface | Wrong gas ratio; recheck CF₄:O₂ |
+| Plasma won't strike | Pressure out of range; check pump/throttle valve |
+
+## Who to ask
+
+**Prashant Srinivasan** — [prashant@ucsb.edu](mailto:prashant@ucsb.edu)
+
+---
+
+*→ [Technical SOP & etch recipes](/tools/mrc51/technical/) · UCSB login required*

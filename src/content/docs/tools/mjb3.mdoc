@@ -1,0 +1,63 @@
+---
+title: MJB3 Mask Aligner
+description: Karl Süss MJB3 contact/proximity mask aligner for UV photolithography. Three units available in the TCR.
+sidebar:
+  label: MJB3 Mask Aligner
+  badge: { text: '3 units', variant: 'note' }
+---
+
+
+**Contact and proximity UV photolithography** — the MJB3 exposes photoresist-coated wafers through a chrome-on-glass mask using a broadband UV lamp (365/405 nm). Three units are available in the TCR.
+
+{% aside type="note" %}
+Full SOP, exposure recipes, and common failure troubleshooting are available on the [technical page](/tools/mjb3/technical/) (UCSB login required).
+{% /aside %}
+
+## Specifications
+
+| | |
+|---|---|
+| Manufacturer | Karl Süss (now SUSS MicroTec) |
+| Wafer size | Up to 3" (76 mm) diameter |
+| Alignment mode | Contact, soft contact, proximity |
+| Light source | 200 W Hg arc lamp (broadband UV) |
+| Exposure wavelengths | 365 nm (i-line), 405 nm (h-line) |
+| Resolution | ~1 µm (contact mode) |
+| Alignment accuracy | ±0.5 µm |
+| Microscope | Binocular, split-field for alignment |
+| Units in TCR | 3 |
+
+## What it does
+
+The MJB3 transfers a mask pattern into a photoresist layer by UV exposure. Typical flow:
+
+1. Spin-coat wafer with photoresist
+2. Soft-bake (hot plate)
+3. Load wafer and mask into MJB3
+4. Align mask to wafer features (for multi-level processes)
+5. Expose (lamp shutter opens for programmed time)
+6. Post-exposure bake (optional, process-dependent)
+7. Develop resist — exposed areas of positive resist dissolve
+
+## Training prerequisites
+
+- Cleanroom orientation and gowning
+- Spin coater training (you coat your own wafers)
+- MJB3-specific training with lab manager
+
+## Common issues
+
+| Symptom | Likely cause |
+|---|---|
+| Poor resolution / scumming | Underexposure or underdevelopment |
+| Resist lifted during development | Overexposure or adhesion issue (use HMDS) |
+| Alignment drift | Chuck vacuum leak — check chuck before loading |
+| Lamp intensity low | Lamp aging — log hours; replace at ~500 h |
+
+## Who to ask
+
+**Prashant Srinivasan** — [prashant@ucsb.edu](mailto:prashant@ucsb.edu)
+
+---
+
+*→ [Technical SOP & recipes](/tools/mjb3/technical/) · UCSB login required*

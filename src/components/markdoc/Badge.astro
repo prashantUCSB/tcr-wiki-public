@@ -1,0 +1,5 @@
+---
+const { text, variant = 'default', size } = Astro.props
+const cls = variant === 'calibrated' ? 'badge-calibrated' : variant === 'gated' ? 'badge-gated' : ''
+---
+{cls ? <span class={cls}>{text}</span> : <span class={`badge badge-${variant}`}>{text}</span>}

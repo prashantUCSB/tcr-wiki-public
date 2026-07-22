@@ -1,0 +1,56 @@
+---
+title: Wet Etch
+description: BOE oxide etch and aluminum wet etch processes at the RCA bench — rates, endpoints, and common issues.
+sidebar:
+  label: Wet Etch
+---
+
+
+**Isotropic wet chemical etching** — wet etch uses liquid acid chemistry to remove material selectively. In the nMOS flow, two wet etch steps are critical: BOE (buffered oxide etch) to open contact holes through SiO₂, and aluminum wet etch to define metal contacts.
+
+{% aside type="danger" %}
+Both BOE and Al etch are performed at the RCA bench with HF-containing and phosphoric acid solutions. Full PPE (face shield, chemical apron, neoprene gloves) is required. Know the location of calcium gluconate gel before approaching.
+{% /aside %}
+
+{% aside type="note" %}
+Exact bath compositions, temperatures, and etch rate calibration data are in the [RCA bench technical page](/tools/rca-bench/technical/) (UCSB login required).
+{% /aside %}
+
+## Buffered oxide etch (BOE)
+
+BOE (NH₄F : HF buffered) etches SiO₂ selectively over silicon:
+
+| Parameter | Value |
+|---|---|
+| Chemistry | 6:1 BOE (NH₄F : HF) |
+| SiO₂ etch rate | ~80–100 nm/min at room temperature |
+| Si etch rate | ~negligible (high selectivity) |
+| Endpoint | Wafer surface turns hydrophobic (water beads off) |
+| Post-etch rinse | DI water, 3 min overflow rinse |
+
+**Applications:** field oxide active area opening, contact hole etch through gate oxide.
+
+Etch time = target oxide thickness / etch rate + 10–20% overetch to ensure complete removal.
+
+## Aluminum wet etch
+
+After Al deposition and lithography, Al is patterned by wet etch:
+
+| Parameter | Value |
+|---|---|
+| Chemistry | H₃PO₄ / HNO₃ / CH₃COOH / H₂O (16:1:1:2) |
+| Temperature | 45 °C (heated bath) |
+| Al etch rate | ~50–100 nm/min |
+| Endpoint | Visual — Al cleared from open areas (bath turns blue) |
+| Post-etch rinse | DI water |
+
+**Caution:** Al etch is directional in temperature — rates increase significantly above 50 °C, so bath temperature must be stable.
+
+## Common issues
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Contact holes not opening (BOE) | Bath depleted or too short | Check etch rate with monitor; increase time |
+| Al bridging between contacts | Overexposed resist or BOE underetch leaving Al stringers | Check lithography; increase Al etch time |
+| Al peeling during etch | Poor adhesion (oxide contamination under Al) | Ensure RCA clean before metal dep |
+| Rough oxide surface post-BOE | Non-uniform bath agitation | Use consistent agitation; don't stir |

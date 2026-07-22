@@ -1,0 +1,46 @@
+---
+title: Thermal Oxidation
+description: Dry and wet thermal oxidation of silicon in the MRL 906 furnace — Deal-Grove model, rate tables, and process guidance.
+sidebar:
+  label: Thermal Oxidation
+---
+
+
+**Silicon dioxide by thermal reaction** — thermal oxidation grows SiO₂ by reacting the silicon substrate with an oxidizing species (O₂ or H₂O) at high temperature. Unlike deposited oxides, thermally grown SiO₂ has an excellent Si/SiO₂ interface, making it the preferred gate dielectric for MOSFET fabrication.
+
+{% aside type="note" %}
+Furnace recipes, gas flows, and actual rate data from TCR runs are in the [MRL 906 technical page](/tools/mrl906/technical/) (UCSB login required).
+{% /aside %}
+
+## Oxidation reactions
+
+| Mode | Reaction | Rate | Use in ECE 120A |
+|---|---|---|---|
+| Dry O₂ | Si + O₂ → SiO₂ | Slow (~10 nm/hr @ 900 °C) | Gate oxide (high quality) |
+| Wet (H₂O) | Si + 2H₂O → SiO₂ + 2H₂ | Fast (~10× dry) | Field oxide (thick, fast) |
+
+## Deal-Grove model
+
+Oxide thickness x as a function of time t:
+
+```
+x² + Ax = B(t + τ)
+```
+
+Where A and B are rate constants depending on temperature and oxidation mode, and τ accounts for any initial oxide. The parabolic term (B) dominates for thick oxides; the linear term (B/A) dominates early.
+
+**Gate oxide (dry, 1000 °C):** ~3 nm/min linear rate for the first ~20 nm, then slows.
+
+**Field oxide (wet, 1000 °C):** ~20–30 nm/min — typical field ox (500 nm) takes ~20 min.
+
+## Process in ECE 120A
+
+1. **Field oxide** — wet oxidation, 1000 °C, ~20 min, target 500 nm
+2. **Gate oxide** — dry oxidation, 1000 °C, 30–60 min, target 30–50 nm
+3. **Measurement** — Filmetrics F20 after each oxidation to verify thickness before proceeding
+
+## Important notes
+
+- RCA clean is mandatory immediately before furnace loading — contamination in the gate oxide is catastrophic for device yield
+- QSF wafer handling (quartz-gloved, slow push rate) is required for all MRL 906 runs
+- 1-week advance notice is required for furnace scheduling

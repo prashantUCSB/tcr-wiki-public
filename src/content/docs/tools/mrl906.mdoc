@@ -1,0 +1,62 @@
+---
+title: MRL 906 HT Furnace
+description: MRL Industries high-temperature tube furnace for dry and wet thermal oxidation of silicon. Primary oxidation furnace in the TCR.
+sidebar:
+  label: MRL 906 HT Furnace
+---
+
+
+**High-temperature thermal oxidation** — the MRL 906 HT is used to grow silicon dioxide (SiO₂) on silicon wafers at temperatures up to 1000 °C via dry O₂ or wet (H₂O) oxidation. Gate oxides for MOSFETs are grown here.
+
+{% aside type="caution" %}
+QSF (Quartz/Si Furnace) operations require **1-week advance notice**. Contact the lab manager.
+{% /aside %}
+
+{% aside type="note" %}
+Full SOP, thermal oxidation recipes, and Deal-Grove model parameters are on the [technical page](/tools/mrl906/technical/) (UCSB login required).
+{% /aside %}
+
+## Specifications
+
+| | |
+|---|---|
+| Manufacturer | MRL Industries |
+| Model | 906 HT |
+| Max temperature | 1000 °C (process); 1100 °C rated |
+| Tube material | Quartz |
+| Wafer capacity | Up to 3" wafers; ~25-wafer boat |
+| Oxidation modes | Dry O₂, wet (pyrogenic H₂O) |
+| Gas flow control | Manual MFCs; O₂ and N₂ |
+| Temperature control | 3-zone thermocouple control |
+
+## What it does
+
+Thermal oxidation grows a SiO₂ layer by reacting silicon with an oxidizing species at high temperature:
+
+- **Dry oxidation** (Si + O₂ → SiO₂): slow, dense, high-quality oxide; preferred for gate dielectrics
+- **Wet oxidation** (Si + 2H₂O → SiO₂ + 2H₂): faster growth rate; used for thick field oxides
+
+Oxide thickness is controlled by time and temperature, predicted by the Deal-Grove model. Typical process: 1000 °C, dry O₂, 30–90 min for gate oxides (20–100 nm).
+
+## Training prerequisites
+
+- Cleanroom orientation
+- Furnace safety training (high-temperature burns, gas handling)
+- MRL 906-specific training with lab manager
+- QSF wafer handling certification (separate)
+
+## Common issues
+
+| Symptom | Likely cause |
+|---|---|
+| Oxide too thin | Temperature overshoot during ramp; verify setpoints |
+| Non-uniform thickness across wafer | Wafer not centered in tube; gas flow imbalance |
+| Furnace won't reach setpoint | Heating element degradation — log and report |
+
+## Who to ask
+
+**Prashant Srinivasan** — [prashant@ucsb.edu](mailto:prashant@ucsb.edu)
+
+---
+
+*→ [Technical SOP & recipes](/tools/mrl906/technical/) · UCSB login required*
